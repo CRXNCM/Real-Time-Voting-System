@@ -1,0 +1,45 @@
+@page
+@model RealTimeVotingSystem.Pages.LoginModel
+@{
+    ViewData["Title"] = "Voter Login";
+}
+
+<div class="page-root">
+    <div class="page-header">
+        <div class="brand">
+            <span class="brand-pill">Login</span>
+            <h1>Welcome back</h1>
+        </div>
+        <p class="subtitle">
+            Enter your details to continue voting.
+        </p>
+    </div>
+
+    <section class="card-panel" style="max-width:520px;">
+        <h2 class="section-title">Your account</h2>
+
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label text-light">Full name</label>
+                <input asp-for="FullName" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label text-light">Password</label>
+                <input asp-for="Password" class="form-control" type="password" />
+            </div>
+
+            <div class="text-danger">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <div>@error.ErrorMessage</div>
+                }
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-2">
+                Log in
+            </button>
+        </form>
+    </section>
+</div>
+

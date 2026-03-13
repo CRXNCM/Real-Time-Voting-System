@@ -1,0 +1,240 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Real-Time Voting";
+}
+
+<div class="page-root">
+    <div class="page-header">
+        <div class="brand">
+            <span class="brand-pill">Live</span>
+            <h1>Real-Time Voting System</h1>
+        </div>
+        <p class="subtitle">
+            Cast your vote and watch the results update instantly.
+        </p>
+    </div>
+
+    <div class="layout">
+        <section class="card-panel">
+            <h2 class="section-title">Vote for a candidate</h2>
+
+            <div class="candidates-grid">
+                @foreach (var candidate in Model.Candidates)
+                {
+                    <article class="candidate-card" data-candidate-id="@candidate.Id">
+                        <div class="candidate-body">
+                            <h3>@candidate.Name</h3>
+                            <p class="candidate-votes">
+                                <span class="vote-count" data-vote-count>@candidate.VoteCount</span>
+                                <span class="vote-label">votes</span>
+                            </p>
+                        </div>
+                        <button class="btn-vote" data-vote-button data-candidate-id="@candidate.Id">
+                            <span>Vote</span>
+                        </button>
+                    </article>
+                }
+            </div>
+
+            <p class="hint">
+                First time here?
+                <a asp-page="/Voter/Register" class="text-decoration-underline">Sign up as a voter</a>
+                before casting your vote.
+            </p>
+            <p class="status-message" id="statusMessage"></p>
+        </section>
+
+        <section class="card-panel results-panel">
+            <h2 class="section-title">Live results</h2>
+
+            <ul class="results-list" id="resultsList">
+                @foreach (var candidate in Model.Candidates)
+                {
+                    <li class="results-item" data-candidate-id="@candidate.Id">
+                        <span class="name">@candidate.Name</span>
+                        <span class="bar-container">
+                            <span class="bar" style="width:@(candidate.VoteCount * 8)px" data-bar></span>
+                        </span>
+                        <span class="count">
+                            <span class="vote-count" data-vote-count>@candidate.VoteCount</span>
+                        </span>
+                    </li>
+                }
+            </ul>
+
+            <div style="margin-top:1.4rem; height:220px;">
+                <canvas id="voteChart"></canvas>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"></script>
+    <script>
+        (function () {
+            const statusEl = document.getElementById("statusMessage");
+            const voteButtons = document.querySelectorAll("[data-vote-button]");
+            const resultsItems = document.querySelectorAll("#resultsList [data-candidate-id]");
+            let hasVotedLocally = false;
+
+            // Build initial data for Chart.js from the DOM
+            const chartLabels = [];
+            const chartData = [];
+
+            resultsItems.forEach(item => {
+                const nameEl = item.querySelector(".name");
+                const countEl = item.querySelector("[data-vote-count]");
+                if (!nameEl || !countEl) return;
+
+                chartLabels.push(nameEl.textContent.trim());
+                chartData.push(parseInt(countEl.textContent) || 0);
+            });
+
+            let chart;
+
+            function ensureChart() {
+                const canvas = document.getElementById("voteChart");
+                if (!canvas) return;
+
+                if (chart) {
+                    chart.update();
+                    return;
+                }
+
+                const ctx = canvas.getContext("2d");
+                chart = new Chart(ctx, {
+                    type: "bar",
+                    data: {
+                        labels: chartLabels,
+                        datasets: [{
+                            label: "Votes",
+                            data: chartData,
+                            backgroundColor: "rgba(129, 140, 248, 0.7)",
+                            borderColor: "rgba(129, 140, 248, 1)",
+                            borderWidth: 1.5,
+                            borderRadius: 8,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                grid: {
+                                    display: false
+                                },
+                                ticks: {
+                                    color: "#9ca3af"
+                                }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: "rgba(55, 65, 81, 0.7)"
+                                },
+                                ticks: {
+                                    color: "#9ca3af",
+                                    precision: 0
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: "#e5e7eb"
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function setStatus(message, isError) {
+                if (!statusEl) return;
+                statusEl.textContent = message || "";
+                statusEl.classList.toggle("error", !!isError);
+            }
+
+            function updateCandidateDisplay(candidateId, newVoteCount) {
+                const items = document.querySelectorAll("[data-candidate-id='" + candidateId + "']");
+                items.forEach(item => {
+                    const countEls = item.querySelectorAll("[data-vote-count]");
+                    countEls.forEach(el => {
+                        el.textContent = newVoteCount;
+                    });
+
+                    const bar = item.querySelector("[data-bar]");
+                    if (bar) {
+                        const width = Math.max(4, newVoteCount * 8);
+                        bar.style.width = width + "px";
+                    }
+
+                    // Update chart data for this candidate based on its label
+                    const nameEl = item.querySelector(".name");
+                    if (nameEl) {
+                        const label = nameEl.textContent.trim();
+                        const index = chartLabels.indexOf(label);
+                        if (index >= 0) {
+                            chartData[index] = newVoteCount;
+                            if (chart) {
+                                chart.update();
+                            }
+                        }
+                    }
+                });
+            }
+
+            const connection = new signalR.HubConnectionBuilder()
+                .withUrl("/votingHub")
+                .withAutomaticReconnect()
+                .build();
+
+            connection.on("ReceiveVoteUpdate", function (candidateId, newVoteCount) {
+                updateCandidateDisplay(candidateId, newVoteCount);
+                setStatus("Vote registered. Live results updated.");
+            });
+
+            connection.on("VoteFailed", function (message) {
+                setStatus(message || "Vote failed.", true);
+            });
+
+            connection.start()
+                .then(function () {
+                    setStatus("Connected. You can vote now.");
+                    ensureChart();
+                })
+                .catch(function (err) {
+                    console.error(err.toString());
+                    setStatus("Could not connect to live updates. Try refreshing.", true);
+                });
+
+            voteButtons.forEach(btn => {
+                btn.addEventListener("click", function () {
+                    const candidateId = parseInt(btn.getAttribute("data-candidate-id"));
+                    if (hasVotedLocally) {
+                        setStatus("You have already voted in this browser.", true);
+                        return;
+                    }
+                    if (!connection || connection.state !== signalR.HubConnectionState.Connected) {
+                        setStatus("Not connected yet. Please wait a moment and try again.", true);
+                        return;
+                    }
+
+                    connection.invoke("Vote", candidateId)
+                        .then(function () {
+                            hasVotedLocally = true;
+                        })
+                        .catch(function (err) {
+                            console.error(err.toString());
+                            setStatus("Something went wrong while sending your vote.", true);
+                        });
+                });
+            });
+        })();
+    </script>
+}

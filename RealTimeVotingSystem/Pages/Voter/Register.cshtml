@@ -1,0 +1,50 @@
+@page
+@model RealTimeVotingSystem.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Voter Sign Up";
+}
+
+<div class="page-root">
+    <div class="page-header">
+        <div class="brand">
+            <span class="brand-pill">Sign up</span>
+            <h1>Register as a voter</h1>
+        </div>
+        <p class="subtitle">
+            Fill in your details once, then you can participate in the live vote.
+        </p>
+    </div>
+
+    <section class="card-panel" style="max-width:520px;">
+        <h2 class="section-title">Your information</h2>
+
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label text-light">Full name</label>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label text-light">Email (optional)</label>
+                <input asp-for="Email" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="StudentId" class="form-label text-light">Student ID (optional)</label>
+                <input asp-for="StudentId" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label text-light">Password</label>
+                <input asp-for="Password" class="form-control" type="password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Complete registration
+            </button>
+        </form>
+    </section>
+</div>
+

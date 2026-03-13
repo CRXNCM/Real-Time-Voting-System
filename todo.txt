@@ -1,0 +1,32 @@
+STEP 1 — DATABASE SETUP
+- Create ApplicationDbContext with Candidates, Votes, and optional Users DbSets.
+- Update Candidate and Vote models for EF Core and relationships.
+- Register ApplicationDbContext in Program.cs using SQL Server.
+- Add instructions to run migrations and update database.
+
+STEP 2 — CANDIDATE MANAGEMENT
+- Add candidate seeding logic to populate default candidates on startup.
+
+STEP 3 — REAL VOTING LOGIC
+- Implement VotingService with database-backed voting and SignalR notifications.
+
+STEP 4 — SIGNALR HUB IMPROVEMENT
+- Update VotingHub to call VotingService and broadcast updates.
+
+STEP 5 — FRONTEND IMPROVEMENT
+- Enhance Index.cshtml with modern voting UI and live results section.
+
+STEP 6 — LIVE RESULT CHART
+- Integrate Chart.js for real-time bar chart of votes.
+
+STEP 7 — ADMIN PANEL
+- Build Admin.cshtml for live results, reset, candidate management, and start/stop voting.
+
+STEP 8 — SECURITY
+- Implement simple per-session voting or basic login protection.
+
+STEP 9 — FINAL SYSTEM FEATURES
+- Verify real-time updates, persistence, admin dashboard, and UI polish.
+
+STEP 10 — PROJECT PRESENTATION
+- Prepare architecture, SignalR workflow, and database design explanation with a simple diagram.
