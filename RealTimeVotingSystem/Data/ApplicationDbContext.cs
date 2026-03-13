@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using RealTimeVotingSystem.Models;
+using RealTimeVotingSystem.Services;
 
 namespace RealTimeVotingSystem.Data
 {
@@ -13,6 +14,8 @@ namespace RealTimeVotingSystem.Data
         public DbSet<Candidate> Candidates { get; set; }
         public DbSet<Vote> Votes { get; set; }
         public DbSet<Voter> Voters { get; set; }
+        public DbSet<AdminUser> AdminUsers { get; set; }
+        public DbSet<AdminAuditLog> AdminAuditLogs { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -48,6 +51,36 @@ namespace RealTimeVotingSystem.Data
                       .WithMany()
                       .HasForeignKey(v => v.VoterId)
                       .OnDelete(DeleteBehavior.SetNull);
+            });
+
+            modelBuilder.Entity<AdminUser>(entity =>
+            {
+                entity.HasKey(a => a.Id);
+                entity.Property(a => a.Username)
+                      .IsRequired()
+                      .HasMaxLength(100);
+
+                entity.Property(a => a.PasswordHash)
+                      .IsRequired();
+
+                // Seed default admin user (password: ChangeThisStrongPassword!)
+                entity.HasData(
+                    new AdminUser
+                    {
+                        Id = 1,
+                        Username = "admin@voting.local",
+                        PasswordHash = SimplePasswordHasher.Hash("ChangeThisStrongPassword!")
+                    }
+                );
+            });
+
+            modelBuilder.Entity<AdminAuditLog>(entity =>
+            {
+                entity.HasKey(a => a.Id);
+                entity.Property(a => a.AdminUsername).IsRequired().HasMaxLength(100);
+                entity.Property(a => a.Action).IsRequired().HasMaxLength(50);
+                entity.Property(a => a.Details).HasMaxLength(500);
+                entity.Property(a => a.Timestamp).IsRequired();
             });
         }
     }

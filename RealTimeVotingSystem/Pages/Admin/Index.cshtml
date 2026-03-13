@@ -1,0 +1,241 @@
+@page
+@model RealTimeVotingSystem.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin Overview";
+    Layout = "_AdminLayout";
+    ViewData["AdminNavPage"] = "Overview";
+    var avgVotes = Model.CandidateCount > 0 ? Model.TotalVotes / Model.CandidateCount : 0;
+}
+<script type="application/json" id="admin-chart-data">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.TopCandidates.Select(c => new { c.Name, c.VoteCount })))
+</script>
+
+<header class="page-header admin-header">
+    <div>
+        <h1>Voting Control Panel</h1>
+        <p class="subtitle">
+            Manage candidates, reset votes and monitor results in real time.
+        </p>
+    </div>
+
+    <div class="admin-metrics admin-metrics-overview">
+        <div class="metric">
+            <span class="metric-label">Candidates</span>
+            <span class="metric-value">@Model.CandidateCount</span>
+        </div>
+        <div class="metric">
+            <span class="metric-label">Total votes</span>
+            <span class="metric-value">@Model.TotalVotes</span>
+        </div>
+        <div class="metric">
+            <span class="metric-label">Avg votes / candidate</span>
+            <span class="metric-value">@avgVotes</span>
+        </div>
+        <div class="metric">
+            <span class="metric-label">Recent actions (log)</span>
+            <span class="metric-value">@Model.RecentActivityCount</span>
+        </div>
+    </div>
+</header>
+
+<div class="layout">
+    <section class="card-panel">
+        <h2 class="section-title">Overview</h2>
+        <p class="subtitle mb-3">
+            Your live voting session has <strong>@Model.CandidateCount</strong> candidate(s) and <strong>@Model.TotalVotes</strong> total vote(s).
+            @if (Model.CandidateCount > 0)
+            {
+                <span>Average votes per candidate: <strong>@avgVotes</strong>.</span>
+            }
+        </p>
+        <p class="subtitle mb-0">
+            Use the sidebar or the links below to manage candidates, view live results, run maintenance, or review the audit log.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <a asp-page="/Admin/Manage" class="btn btn-primary btn-sm">Manage candidates</a>
+            <a asp-page="/Admin/Results" class="btn btn-outline-light btn-sm">Live results</a>
+            <a asp-page="/Admin/Maintenance" class="btn btn-outline-secondary btn-sm">Maintenance</a>
+            <a asp-page="/Admin/Activity" class="btn btn-outline-secondary btn-sm">Recent activity</a>
+        </div>
+    </section>
+
+    <section class="card-panel results-panel">
+        <h2 class="section-title">Top candidates by votes</h2>
+        @if (Model.TopCandidates.Count == 0)
+        {
+            <p class="subtitle mb-0">No candidates yet. <a asp-page="/Admin/Manage">Add one</a>.</p>
+        }
+        else
+        {
+            <ul class="results-list">
+                @{ var rank = 1; }
+                @foreach (var c in Model.TopCandidates)
+                {
+                    <li class="results-item">
+                        <span class="name">#@rank @c.Name</span>
+                        <span class="count">
+                            <span class="vote-count">@c.VoteCount</span> votes
+                        </span>
+                    </li>
+                    rank++;
+                }
+            </ul>
+            <p class="subtitle mt-2 mb-0">
+                <a asp-page="/Admin/Results">View full results &rarr;</a>
+            </p>
+        }
+    </section>
+</div>
+
+@if (Model.TopCandidates.Count > 0)
+{
+    <section class="card-panel analytics-section">
+        <h2 class="section-title">Analytics</h2>
+        <div class="analytics-charts">
+            <div class="chart-wrap chart-doughnut">
+                <h3 class="chart-title">Vote distribution</h3>
+                <div class="chart-container">
+                    <canvas id="adminDoughnutChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-wrap chart-bar">
+                <h3 class="chart-title">Votes by candidate</h3>
+                <div class="chart-container">
+                    <canvas id="adminBarChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="chart-wrap chart-full">
+            <h3 class="chart-title">Lead comparison</h3>
+            <div class="chart-container chart-container-wide">
+                <canvas id="adminHorizontalBarChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    @section Scripts {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+        <script>
+            (function () {
+                var dataEl = document.getElementById("admin-chart-data");
+                if (!dataEl) return;
+                var raw = dataEl.textContent.trim();
+                var items = raw ? JSON.parse(raw) : [];
+                var labels = items.map(function (x) { return x.Name != null ? x.Name : (x.name || ""); });
+                var values = items.map(function (x) { return x.VoteCount != null ? x.VoteCount : (x.voteCount || 0); });
+
+                var colors = [
+                    "rgba(129, 140, 248, 0.9)",
+                    "rgba(56, 189, 248, 0.9)",
+                    "rgba(52, 211, 153, 0.9)",
+                    "rgba(251, 191, 36, 0.9)",
+                    "rgba(244, 114, 182, 0.9)",
+                    "rgba(167, 139, 250, 0.9)",
+                    "rgba(34, 211, 238, 0.9)"
+                ];
+                var borders = colors.map(function (c) { return c.replace("0.9", "1"); });
+
+                if (document.getElementById("adminDoughnutChart")) {
+                    new Chart(document.getElementById("adminDoughnutChart"), {
+                        type: "doughnut",
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                data: values,
+                                backgroundColor: colors.slice(0, labels.length),
+                                borderColor: "#0f172a",
+                                borderWidth: 2
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            plugins: {
+                                legend: {
+                                    position: "bottom",
+                                    labels: { color: "#e5e7eb", padding: 14 }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                if (document.getElementById("adminBarChart")) {
+                    new Chart(document.getElementById("adminBarChart"), {
+                        type: "bar",
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: "Votes",
+                                data: values,
+                                backgroundColor: "rgba(129, 140, 248, 0.7)",
+                                borderColor: "rgba(129, 140, 248, 1)",
+                                borderWidth: 1.5,
+                                borderRadius: 8
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            indexAxis: "y",
+                            scales: {
+                                x: {
+                                    beginAtZero: true,
+                                    grid: { color: "rgba(148, 163, 184, 0.2)" },
+                                    ticks: { color: "#9ca3af", precision: 0 }
+                                },
+                                y: {
+                                    grid: { display: false },
+                                    ticks: { color: "#e5e7eb" }
+                                }
+                            },
+                            plugins: {
+                                legend: { display: false }
+                            }
+                        }
+                    });
+                }
+
+                if (document.getElementById("adminHorizontalBarChart")) {
+                    new Chart(document.getElementById("adminHorizontalBarChart"), {
+                        type: "bar",
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: "Votes",
+                                data: values,
+                                backgroundColor: values.map(function (v, i) {
+                                    var max = Math.max.apply(null, values);
+                                    return max > 0 && v === max
+                                        ? "rgba(129, 140, 248, 0.95)"
+                                        : "rgba(129, 140, 248, 0.5)";
+                                }),
+                                borderColor: "rgba(129, 140, 248, 1)",
+                                borderWidth: 1.5,
+                                borderRadius: 8
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            scales: {
+                                x: {
+                                    beginAtZero: true,
+                                    grid: { color: "rgba(148, 163, 184, 0.2)" },
+                                    ticks: { color: "#9ca3af", precision: 0 }
+                                },
+                                y: {
+                                    grid: { display: false },
+                                    ticks: { color: "#e5e7eb" }
+                                }
+                            },
+                            plugins: {
+                                legend: { display: false }
+                            }
+                        }
+                    });
+                }
+            })();
+        </script>
+    }
+}

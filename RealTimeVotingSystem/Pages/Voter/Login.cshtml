@@ -4,42 +4,47 @@
     ViewData["Title"] = "Voter Login";
 }
 
-<div class="page-root">
+<div class="page-root voter-flow">
     <div class="page-header">
         <div class="brand">
             <span class="brand-pill">Login</span>
             <h1>Welcome back</h1>
         </div>
         <p class="subtitle">
-            Enter your details to continue voting.
+            Sign in with the full name or email you used when registering.
         </p>
     </div>
 
-    <section class="card-panel" style="max-width:520px;">
+    <section class="card-panel voter-form-panel">
         <h2 class="section-title">Your account</h2>
 
-        <form method="post">
-            <div class="mb-3">
-                <label asp-for="FullName" class="form-label text-light">Full name</label>
-                <input asp-for="FullName" class="form-control" />
-            </div>
+        <form method="post" class="voter-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
 
             <div class="mb-3">
-                <label asp-for="Password" class="form-label text-light">Password</label>
-                <input asp-for="Password" class="form-control" type="password" />
+                <label asp-for="FullNameOrEmail" class="form-label text-light"></label>
+                <input asp-for="FullNameOrEmail" class="form-control" placeholder="Full name or email" autocomplete="username" />
+                <span asp-validation-for="FullNameOrEmail" class="text-danger"></span>
             </div>
 
-            <div class="text-danger">
-                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
-                {
-                    <div>@error.ErrorMessage</div>
-                }
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label text-light"></label>
+                <input asp-for="Password" class="form-control" placeholder="Password" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary mt-2">
+            <button type="submit" class="btn btn-primary btn-voter-submit">
                 Log in
             </button>
         </form>
+
+        <p class="voter-form-footer">
+            Don't have an account? <a asp-page="/Voter/Register">Sign up</a>
+        </p>
     </section>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
 

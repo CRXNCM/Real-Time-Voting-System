@@ -23,9 +23,12 @@
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-page="/Index">Home</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-page="/Admin">Admin</a>
-                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/Admin">Admin</a>
+                            </li>
+                        }
                     </ul>
                     <ul class="navbar-nav align-items-center">
                         @{
@@ -54,6 +57,23 @@
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" asp-area="" asp-page="/Voter/Register">Sign up</a>
+                            </li>
+                        }
+
+                        @if (!User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-muted" asp-area="" asp-page="/AdminLogin">Admin</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <form method="post" asp-page="/AdminLogout" class="d-inline">
+                                    <button type="submit" class="btn btn-link nav-link p-0 text-danger">
+                                        Admin logout
+                                    </button>
+                                </form>
                             </li>
                         }
                     </ul>

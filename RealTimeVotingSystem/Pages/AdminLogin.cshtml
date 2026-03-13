@@ -1,0 +1,53 @@
+@page
+@model RealTimeVotingSystem.Pages.AdminLoginModel
+@{
+    ViewData["Title"] = "Admin Login";
+}
+
+<div class="page-root">
+    <div class="page-header">
+        <div class="brand">
+            <span class="brand-pill">Admin</span>
+            <h1>Sign in to control panel</h1>
+        </div>
+        <p class="subtitle">
+            Enter your administrator credentials to manage candidates and live results.
+        </p>
+    </div>
+
+    <div class="layout">
+        <section class="card-panel">
+            <h2 class="section-title">Administrator sign in</h2>
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger" role="alert">
+                    @Model.ErrorMessage
+                </div>
+            }
+
+            <form method="post">
+                <div class="mb-3">
+                    <label asp-for="Input.Username" class="form-label text-light">Email or username</label>
+                    <input asp-for="Input.Username" class="form-control" autocomplete="username" />
+                    <span asp-validation-for="Input.Username" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Password" class="form-label text-light">Password</label>
+                    <input asp-for="Input.Password" class="form-control" type="password" autocomplete="current-password" />
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Sign in
+                </button>
+            </form>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -17,9 +18,14 @@ public class LoginModel : PageModel
     }
 
     [BindProperty]
-    public string FullName { get; set; } = string.Empty;
+    [Required(ErrorMessage = "Enter your full name or email.")]
+    [Display(Name = "Full name or email")]
+    public string FullNameOrEmail { get; set; } = string.Empty;
 
     [BindProperty]
+    [Required(ErrorMessage = "Password is required.")]
+    [DataType(DataType.Password)]
+    [Display(Name = "Password")]
     public string Password { get; set; } = string.Empty;
 
     public void OnGet()
@@ -28,11 +34,8 @@ public class LoginModel : PageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
-        if (string.IsNullOrWhiteSpace(FullName) || string.IsNullOrWhiteSpace(Password))
-        {
-            ModelState.AddModelError(string.Empty, "Full name and password are required.");
+        if (!ModelState.IsValid)
             return Page();
-        }
 
         string passwordHash;
         using (var sha = SHA256.Create())
@@ -42,12 +45,16 @@ public class LoginModel : PageModel
             passwordHash = Convert.ToBase64String(hash);
         }
 
-        var voter = await _context.Voters
-            .FirstOrDefaultAsync(v => v.FullName == FullName.Trim() && v.PasswordHash == passwordHash);
+        var input = FullNameOrEmail.Trim();
+        var isEmail = input.Contains('@');
+
+        var voter = isEmail
+            ? await _context.Voters.FirstOrDefaultAsync(v => v.Email != null && v.Email == input && v.PasswordHash == passwordHash)
+            : await _context.Voters.FirstOrDefaultAsync(v => v.FullName == input && v.PasswordHash == passwordHash);
 
         if (voter == null)
         {
-            ModelState.AddModelError(string.Empty, "Invalid credentials.");
+            ModelState.AddModelError(string.Empty, "Invalid name/email or password. Check your details or sign up first.");
             return Page();
         }
 

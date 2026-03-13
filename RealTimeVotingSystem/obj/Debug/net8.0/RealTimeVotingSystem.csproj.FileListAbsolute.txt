@@ -105,3 +105,4 @@ C:\Users\hp\Documents\pro\Real-Time Voting System\RealTimeVotingSystem\obj\Debug
 C:\Users\hp\Documents\pro\Real-Time Voting System\RealTimeVotingSystem\obj\Debug\net8.0\ref\RealTimeVotingSystem.dll
 C:\Users\hp\Documents\pro\Real-Time Voting System\RealTimeVotingSystem\bin\Debug\net8.0\MySqlConnector.dll
 C:\Users\hp\Documents\pro\Real-Time Voting System\RealTimeVotingSystem\bin\Debug\net8.0\Pomelo.EntityFrameworkCore.MySql.dll
+C:\Users\hp\Documents\pro\Real-Time Voting System\RealTimeVotingSystem\obj\Debug\net8.0\RealTimeVotingSystem.sourcelink.json

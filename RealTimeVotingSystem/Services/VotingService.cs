@@ -88,5 +88,46 @@ namespace RealTimeVotingSystem.Services
             _context.Candidates.Add(candidate);
             await _context.SaveChangesAsync();
         }
+
+        /// <summary>
+        /// Renames a candidate. Returns (true, oldName, newName) if updated, (false, null, null) if not found.
+        /// </summary>
+        public async Task<(bool Updated, string? OldName, string? NewName)> RenameCandidateAsync(int candidateId, string newName)
+        {
+            if (string.IsNullOrWhiteSpace(newName))
+            {
+                return (false, null, null);
+            }
+
+            var candidate = await _context.Candidates.FindAsync(candidateId);
+            if (candidate == null)
+            {
+                return (false, null, null);
+            }
+
+            var oldName = candidate.Name;
+            candidate.Name = newName.Trim();
+            await _context.SaveChangesAsync();
+
+            await _hubContext.Clients.All.SendAsync("CandidateRenamed", candidateId, candidate.Name);
+            return (true, oldName, candidate.Name);
+        }
+
+        /// <summary>
+        /// Removes a candidate and all their votes. Returns (true, candidateName) if removed, (false, null) if not found.
+        /// </summary>
+        public async Task<(bool Removed, string? CandidateName)> RemoveCandidateAsync(int candidateId)
+        {
+            var candidate = await _context.Candidates.FindAsync(candidateId);
+            if (candidate == null)
+                return (false, null);
+
+            var name = candidate.Name;
+            _context.Candidates.Remove(candidate);
+            await _context.SaveChangesAsync();
+
+            await _hubContext.Clients.All.SendAsync("CandidateRemoved", candidateId);
+            return (true, name);
+        }
     }
 }

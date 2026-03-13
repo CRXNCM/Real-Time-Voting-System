@@ -1,0 +1,49 @@
+@page
+@model RealTimeVotingSystem.Pages.Admin.ManageModel
+@{
+    ViewData["Title"] = "Manage candidates";
+    Layout = "_AdminLayout";
+    ViewData["AdminNavPage"] = "Manage";
+}
+
+<header class="page-header">
+    <div>
+        <h1>Manage candidates</h1>
+        <p class="subtitle">
+            Add new candidates to the ballot.
+        </p>
+    </div>
+</header>
+
+<section class="card-panel" style="max-width: 520px;">
+    <h2 class="section-title">Add candidate</h2>
+
+    <form method="post" asp-page-handler="AddCandidate" class="admin-form">
+        <div class="mb-3">
+            <label asp-for="NewCandidateName" class="form-label text-light">New candidate name</label>
+            <input asp-for="NewCandidateName" class="form-control" placeholder="Enter candidate name" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">
+            <span class="btn-content">Add candidate</span>
+            <span class="spinner" aria-hidden="true"></span>
+        </button>
+    </form>
+
+    <p class="subtitle mt-3 mb-0">
+        To edit names or remove candidates, go to <a asp-page="/Admin/Results">Live results</a>.
+    </p>
+</section>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll(".admin-form").forEach(function (form) {
+            form.addEventListener("submit", function () {
+                var submitButtons = form.querySelectorAll("button[type=submit]");
+                submitButtons.forEach(function (btn) {
+                    btn.classList.add("is-loading");
+                    btn.disabled = true;
+                });
+            });
+        });
+    </script>
+}

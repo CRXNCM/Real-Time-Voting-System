@@ -4,47 +4,64 @@
     ViewData["Title"] = "Voter Sign Up";
 }
 
-<div class="page-root">
+<div class="page-root voter-flow">
     <div class="page-header">
         <div class="brand">
             <span class="brand-pill">Sign up</span>
             <h1>Register as a voter</h1>
         </div>
         <p class="subtitle">
-            Fill in your details once, then you can participate in the live vote.
+            Create an account to participate in live voting. You can sign in with your full name or email after registering.
         </p>
     </div>
 
-    <section class="card-panel" style="max-width:520px;">
+    <section class="card-panel voter-form-panel">
         <h2 class="section-title">Your information</h2>
 
-        <form method="post">
+        <form method="post" class="voter-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
             <div class="mb-3">
-                <label asp-for="FullName" class="form-label text-light">Full name</label>
-                <input asp-for="FullName" class="form-control" />
+                <label asp-for="FullName" class="form-label text-light"></label>
+                <input asp-for="FullName" class="form-control" placeholder="Enter your full name" autocomplete="name" />
                 <span asp-validation-for="FullName" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
-                <label asp-for="Email" class="form-label text-light">Email (optional)</label>
-                <input asp-for="Email" class="form-control" />
+                <label asp-for="Email" class="form-label text-light"></label>
+                <input asp-for="Email" class="form-control" placeholder="you@example.com (optional)" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
-                <label asp-for="StudentId" class="form-label text-light">Student ID (optional)</label>
-                <input asp-for="StudentId" class="form-control" />
+                <label asp-for="StudentId" class="form-label text-light"></label>
+                <input asp-for="StudentId" class="form-control" placeholder="Optional" autocomplete="off" />
             </div>
 
             <div class="mb-3">
-                <label asp-for="Password" class="form-label text-light">Password</label>
-                <input asp-for="Password" class="form-control" type="password" />
+                <label asp-for="Password" class="form-label text-light"></label>
+                <input asp-for="Password" class="form-control" placeholder="At least 4 characters" autocomplete="new-password" />
                 <span asp-validation-for="Password" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary">
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword" class="form-label text-light"></label>
+                <input asp-for="ConfirmPassword" class="form-control" placeholder="Re-enter password" autocomplete="new-password" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-voter-submit">
                 Complete registration
             </button>
         </form>
+
+        <p class="voter-form-footer">
+            Already have an account? <a asp-page="/Voter/Login">Log in</a>
+        </p>
     </section>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
 

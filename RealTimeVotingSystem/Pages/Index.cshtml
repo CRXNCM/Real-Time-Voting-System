@@ -31,7 +31,8 @@
                             </p>
                         </div>
                         <button class="btn-vote" data-vote-button data-candidate-id="@candidate.Id">
-                            <span>Vote</span>
+                            <span class="btn-content">Vote</span>
+                            <span class="spinner" aria-hidden="true"></span>
                         </button>
                     </article>
                 }
@@ -199,6 +200,46 @@
                 setStatus("Vote registered. Live results updated.");
             });
 
+            function rebuildChartFromDom() {
+                const items = document.querySelectorAll("#resultsList [data-candidate-id]");
+                const names = [];
+                const data = [];
+                items.forEach(function (item) {
+                    const nameEl = item.querySelector(".name");
+                    const countEl = item.querySelector("[data-vote-count]");
+                    if (nameEl && countEl) {
+                        names.push(nameEl.textContent.trim());
+                        data.push(parseInt(countEl.textContent) || 0);
+                    }
+                });
+                chartLabels.length = 0;
+                chartData.length = 0;
+                names.forEach(function (n) { chartLabels.push(n); });
+                data.forEach(function (d) { chartData.push(d); });
+                if (chart) chart.update();
+            }
+
+            connection.on("CandidateRemoved", function (candidateId) {
+                const id = parseInt(candidateId);
+                document.querySelectorAll("[data-candidate-id='" + id + "']").forEach(function (el) {
+                    el.remove();
+                });
+                rebuildChartFromDom();
+                setStatus("A candidate was removed. Results updated.");
+            });
+
+            connection.on("CandidateRenamed", function (candidateId, newName) {
+                const id = parseInt(candidateId);
+                document.querySelectorAll("[data-candidate-id='" + id + "']").forEach(function (el) {
+                    const nameEl = el.querySelector(".name");
+                    const heading = el.querySelector(".candidate-body h3");
+                    if (nameEl) nameEl.textContent = newName;
+                    if (heading) heading.textContent = newName;
+                });
+                rebuildChartFromDom();
+                setStatus("A candidate was renamed. Results updated.");
+            });
+
             connection.on("VoteFailed", function (message) {
                 setStatus(message || "Vote failed.", true);
             });
@@ -213,6 +254,17 @@
                     setStatus("Could not connect to live updates. Try refreshing.", true);
                 });
 
+            function setVoteButtonLoading(button, loading) {
+                if (!button) return;
+                if (loading) {
+                    button.classList.add("btn-loading");
+                    button.disabled = true;
+                } else {
+                    button.classList.remove("btn-loading");
+                    button.disabled = false;
+                }
+            }
+
             voteButtons.forEach(btn => {
                 btn.addEventListener("click", function () {
                     const candidateId = parseInt(btn.getAttribute("data-candidate-id"));
@@ -225,12 +277,18 @@
                         return;
                     }
 
+                    setVoteButtonLoading(btn, true);
+                    setStatus("Sending vote…");
+
                     connection.invoke("Vote", candidateId)
                         .then(function () {
                             hasVotedLocally = true;
+                            setVoteButtonLoading(btn, false);
+                            setStatus("Vote registered. Live results updated.");
                         })
                         .catch(function (err) {
                             console.error(err.toString());
+                            setVoteButtonLoading(btn, false);
                             setStatus("Something went wrong while sending your vote.", true);
                         });
                 });

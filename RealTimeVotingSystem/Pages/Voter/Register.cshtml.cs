@@ -1,5 +1,7 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
 using RealTimeVotingSystem.Data;
 using RealTimeVotingSystem.Models;
 using System.Security.Cryptography;
@@ -17,16 +19,35 @@ public class RegisterModel : PageModel
     }
 
     [BindProperty]
+    [Required(ErrorMessage = "Full name is required.")]
+    [Display(Name = "Full name")]
+    [StringLength(100)]
     public string FullName { get; set; } = string.Empty;
 
     [BindProperty]
+    [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+    [Display(Name = "Email")]
+    [StringLength(200)]
     public string? Email { get; set; }
 
     [BindProperty]
+    [Display(Name = "Student ID")]
+    [StringLength(50)]
     public string? StudentId { get; set; }
 
     [BindProperty]
+    [Required(ErrorMessage = "Password is required.")]
+    [MinLength(4, ErrorMessage = "Password must be at least 4 characters.")]
+    [DataType(DataType.Password)]
+    [Display(Name = "Password")]
     public string Password { get; set; } = string.Empty;
+
+    [BindProperty]
+    [Required(ErrorMessage = "Please confirm your password.")]
+    [DataType(DataType.Password)]
+    [Compare(nameof(Password), ErrorMessage = "Passwords do not match.")]
+    [Display(Name = "Confirm password")]
+    public string ConfirmPassword { get; set; } = string.Empty;
 
     public void OnGet()
     {
@@ -34,15 +55,24 @@ public class RegisterModel : PageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
-        if (string.IsNullOrWhiteSpace(FullName))
+        if (!ModelState.IsValid)
+            return Page();
+
+        var nameExists = await _context.Voters.AnyAsync(v => v.FullName == FullName.Trim());
+        if (nameExists)
         {
-            ModelState.AddModelError(nameof(FullName), "Name is required.");
+            ModelState.AddModelError(nameof(FullName), "A voter with this name is already registered. Try logging in.");
             return Page();
         }
-        if (string.IsNullOrWhiteSpace(Password) || Password.Length < 4)
+
+        if (!string.IsNullOrWhiteSpace(Email))
         {
-            ModelState.AddModelError(nameof(Password), "Password must be at least 4 characters.");
-            return Page();
+            var emailExists = await _context.Voters.AnyAsync(v => v.Email != null && v.Email == Email.Trim());
+            if (emailExists)
+            {
+                ModelState.AddModelError(nameof(Email), "This email is already registered. Try logging in.");
+                return Page();
+            }
         }
 
         string passwordHash;

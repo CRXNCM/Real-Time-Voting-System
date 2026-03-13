@@ -1,0 +1,43 @@
+@page
+@model RealTimeVotingSystem.Pages.Admin.MaintenanceModel
+@{
+    ViewData["Title"] = "Maintenance";
+    Layout = "_AdminLayout";
+    ViewData["AdminNavPage"] = "Maintenance";
+}
+
+<header class="page-header">
+    <div>
+        <h1>Maintenance</h1>
+        <p class="subtitle">
+            Use these tools carefully — they affect all current results.
+        </p>
+    </div>
+</header>
+
+<section class="card-panel admin-actions" style="max-width: 520px;">
+    <h2 class="section-title">Reset votes</h2>
+    <p class="subtitle mb-3">
+        Reset all vote counts to zero and clear vote records. Candidates remain; only votes are removed.
+    </p>
+    <form method="post" asp-page-handler="Reset" class="admin-form">
+        <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Reset all votes? This cannot be undone.');">
+            <span class="btn-content">Reset all votes</span>
+            <span class="spinner" aria-hidden="true"></span>
+        </button>
+    </form>
+</section>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll(".admin-form").forEach(function (form) {
+            form.addEventListener("submit", function () {
+                var submitButtons = form.querySelectorAll("button[type=submit]");
+                submitButtons.forEach(function (btn) {
+                    btn.classList.add("is-loading");
+                    btn.disabled = true;
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,49 @@
+@{
+    Layout = "_Layout";
+    var activePage = ViewData["AdminNavPage"] as string ?? "";
+}
+<div class="admin-page">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <span class="brand-pill">Admin</span>
+                <h2>Control Panel</h2>
+                <p>Configure your live voting experience.</p>
+            </div>
+
+            <nav class="admin-nav">
+                <a asp-page="/Admin/Index" class="admin-nav-link @(activePage == "Overview" ? "active" : "")">
+                    <span class="dot"></span>
+                    Overview
+                </a>
+                <a asp-page="/Admin/Manage" class="admin-nav-link @(activePage == "Manage" ? "active" : "")">
+                    <span class="dot"></span>
+                    Manage candidates
+                </a>
+                <a asp-page="/Admin/Results" class="admin-nav-link @(activePage == "Results" ? "active" : "")">
+                    <span class="dot"></span>
+                    Live results
+                </a>
+                <a asp-page="/Admin/Maintenance" class="admin-nav-link @(activePage == "Maintenance" ? "active" : "")">
+                    <span class="dot"></span>
+                    Maintenance
+                </a>
+                <a asp-page="/Admin/Activity" class="admin-nav-link @(activePage == "Activity" ? "active" : "")">
+                    <span class="dot"></span>
+                    Recent activity
+                </a>
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <span class="label">Environment</span>
+                <span class="value">Live</span>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            @RenderBody()
+        </main>
+    </div>
+</div>
+
+@await RenderSectionAsync("Scripts", required: false)

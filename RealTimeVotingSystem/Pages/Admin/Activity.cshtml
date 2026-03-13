@@ -1,0 +1,40 @@
+@page
+@model RealTimeVotingSystem.Pages.Admin.ActivityModel
+@{
+    ViewData["Title"] = "Recent activity";
+    Layout = "_AdminLayout";
+    ViewData["AdminNavPage"] = "Activity";
+}
+
+<header class="page-header">
+    <div>
+        <h1>Recent activity</h1>
+        <p class="subtitle">
+            Audit log of admin actions.
+        </p>
+    </div>
+</header>
+
+<section class="card-panel audit-panel">
+    <h2 class="section-title">Audit log</h2>
+    @if (Model.RecentAuditLogs.Count == 0)
+    {
+        <p class="subtitle mb-0">No admin actions recorded yet.</p>
+    }
+    else
+    {
+        <ul class="audit-list">
+            @foreach (var entry in Model.RecentAuditLogs)
+            {
+                <li class="audit-item">
+                    <span class="audit-action">@entry.Action</span>
+                    @if (!string.IsNullOrEmpty(entry.Details))
+                    {
+                        <span class="audit-details">@entry.Details</span>
+                    }
+                    <span class="audit-meta">@entry.AdminUsername · @entry.Timestamp.ToLocalTime().ToString("g")</span>
+                </li>
+            }
+        </ul>
+    }
+</section>

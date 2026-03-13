@@ -1,0 +1,96 @@
+@page
+@model RealTimeVotingSystem.Pages.Admin.ResultsModel
+@{
+    ViewData["Title"] = "Live results";
+    Layout = "_AdminLayout";
+    ViewData["AdminNavPage"] = "Results";
+}
+
+<header class="page-header">
+    <div>
+        <h1>Live results</h1>
+        <p class="subtitle">
+            View vote counts and edit or remove candidates.
+        </p>
+    </div>
+</header>
+
+<section class="card-panel results-panel">
+    <h2 class="section-title">Current results</h2>
+    @if (Model.Candidates.Count == 0)
+    {
+        <p class="subtitle mb-0">No candidates yet. <a asp-page="/Admin/Manage">Add one</a>.</p>
+    }
+    else
+    {
+        <ul class="results-list">
+            @foreach (var candidate in Model.Candidates)
+            {
+                <li class="results-item results-item-with-action" data-candidate-id="@candidate.Id">
+                    <div class="candidate-name-cell">
+                        <span class="candidate-name-wrap d-flex align-items-center gap-1">
+                            <span class="name candidate-name-display">@candidate.Name</span>
+                            <button type="button" class="btn btn-icon-edit btn-edit-candidate" title="Edit name" aria-label="Edit name">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            </button>
+                        </span>
+                        <form method="post" asp-page-handler="RenameCandidate" class="candidate-rename-form d-none admin-form" data-candidate-id="@candidate.Id">
+                            <input type="hidden" name="candidateId" value="@candidate.Id" />
+                            <input name="newName" class="form-control form-control-sm candidate-name-input" value="@candidate.Name" aria-label="Candidate name" />
+                            <button type="submit" class="btn btn-outline-light btn-sm">
+                                <span class="btn-content">Save</span>
+                                <span class="spinner" aria-hidden="true"></span>
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm btn-cancel-rename">Cancel</button>
+                        </form>
+                    </div>
+                    <span class="count text-nowrap">
+                        <span class="vote-count">@candidate.VoteCount</span> votes
+                    </span>
+                    <form method="post" asp-page-handler="RemoveCandidate" class="ms-2 admin-form" onsubmit="return confirm('Remove this candidate and all their votes?');">
+                        <input type="hidden" name="candidateId" value="@candidate.Id" />
+                        <button type="submit" class="btn btn-outline-danger btn-sm btn-remove-candidate" title="Remove candidate">
+                            <span class="btn-content">Remove</span>
+                            <span class="spinner" aria-hidden="true"></span>
+                        </button>
+                    </form>
+                </li>
+            }
+        </ul>
+    }
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            document.querySelectorAll(".btn-edit-candidate").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    var li = btn.closest("li");
+                    if (!li) return;
+                    li.querySelector(".candidate-name-wrap").classList.add("d-none");
+                    var form = li.querySelector(".candidate-rename-form");
+                    form.classList.remove("d-none");
+                    var input = form.querySelector('input[name="newName"]');
+                    if (input) { input.focus(); input.select(); }
+                });
+            });
+            document.querySelectorAll(".btn-cancel-rename").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    var li = btn.closest("li");
+                    if (!li) return;
+                    li.querySelector(".candidate-rename-form").classList.add("d-none");
+                    li.querySelector(".candidate-name-wrap").classList.remove("d-none");
+                });
+            });
+            document.querySelectorAll(".admin-form").forEach(function (form) {
+                form.addEventListener("submit", function () {
+                    var submitButtons = form.querySelectorAll("button[type=submit]");
+                    submitButtons.forEach(function (btn) {
+                        btn.classList.add("is-loading");
+                        btn.disabled = true;
+                    });
+                });
+            });
+        })();
+    </script>
+}
