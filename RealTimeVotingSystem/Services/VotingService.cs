@@ -72,6 +72,32 @@ namespace RealTimeVotingSystem.Services
             }
         }
 
+        /// <summary>
+        /// Recalculates candidate vote counts based on the Votes table
+        /// and broadcasts the updated counts.
+        /// </summary>
+        public async Task RecalculateVoteCountsAsync()
+        {
+            var candidates = await _context.Candidates.ToListAsync();
+            var voteGroups = await _context.Votes
+                .GroupBy(v => v.CandidateId)
+                .Select(g => new { CandidateId = g.Key, Count = g.Count() })
+                .ToListAsync();
+
+            foreach (var candidate in candidates)
+            {
+                var group = voteGroups.FirstOrDefault(g => g.CandidateId == candidate.Id);
+                candidate.VoteCount = group?.Count ?? 0;
+            }
+
+            await _context.SaveChangesAsync();
+
+            foreach (var candidate in candidates)
+            {
+                await _hubContext.Clients.All.SendAsync("ReceiveVoteUpdate", candidate.Id, candidate.VoteCount);
+            }
+        }
+
         public async Task AddCandidateAsync(string name)
         {
             if (string.IsNullOrWhiteSpace(name))

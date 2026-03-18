@@ -98,19 +98,19 @@ namespace RealTimeVotingSystem.Migrations
                         {
                             Id = 1,
                             Name = "yeabsira endale",
-                            VoteCount = 0
+                            VoteCount = 12
                         },
                         new
                         {
                             Id = 2,
                             Name = "Filmon Tekle",
-                            VoteCount = 0
+                            VoteCount = 8
                         },
                         new
                         {
                             Id = 3,
                             Name = "Mekonnen Kebede",
-                            VoteCount = 0
+                            VoteCount = 5
                         });
                 });
 
@@ -136,6 +136,183 @@ namespace RealTimeVotingSystem.Migrations
                     b.HasIndex("VoterId");
 
                     b.ToTable("Votes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CandidateId = 1,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 0, 0, 0, DateTimeKind.Utc),
+                            VoterId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CandidateId = 1,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 2, 0, 0, DateTimeKind.Utc),
+                            VoterId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CandidateId = 2,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 5, 0, 0, DateTimeKind.Utc),
+                            VoterId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CandidateId = 1,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 8, 0, 0, DateTimeKind.Utc),
+                            VoterId = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CandidateId = 3,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 12, 0, 0, DateTimeKind.Utc),
+                            VoterId = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CandidateId = 1,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 15, 0, 0, DateTimeKind.Utc),
+                            VoterId = 6
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CandidateId = 2,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 18, 0, 0, DateTimeKind.Utc),
+                            VoterId = 7
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CandidateId = 1,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 22, 0, 0, DateTimeKind.Utc),
+                            VoterId = 8
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CandidateId = 3,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 25, 0, 0, DateTimeKind.Utc),
+                            VoterId = 9
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CandidateId = 1,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 28, 0, 0, DateTimeKind.Utc),
+                            VoterId = 10
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CandidateId = 2,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 32, 0, 0, DateTimeKind.Utc),
+                            VoterId = 11
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CandidateId = 1,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 35, 0, 0, DateTimeKind.Utc),
+                            VoterId = 12
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CandidateId = 3,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 40, 0, 0, DateTimeKind.Utc),
+                            VoterId = 13
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CandidateId = 2,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 45, 0, 0, DateTimeKind.Utc),
+                            VoterId = 14
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CandidateId = 1,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 50, 0, 0, DateTimeKind.Utc),
+                            VoterId = 15
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CandidateId = 2,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 55, 0, 0, DateTimeKind.Utc),
+                            VoterId = 16
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CandidateId = 1,
+                            Timestamp = new DateTime(2026, 3, 13, 9, 58, 0, 0, DateTimeKind.Utc),
+                            VoterId = 17
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CandidateId = 3,
+                            Timestamp = new DateTime(2026, 3, 13, 10, 0, 0, 0, DateTimeKind.Utc),
+                            VoterId = 18
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CandidateId = 2,
+                            Timestamp = new DateTime(2026, 3, 13, 10, 5, 0, 0, DateTimeKind.Utc),
+                            VoterId = 19
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CandidateId = 1,
+                            Timestamp = new DateTime(2026, 3, 13, 10, 10, 0, 0, DateTimeKind.Utc),
+                            VoterId = 20
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CandidateId = 2,
+                            Timestamp = new DateTime(2026, 3, 13, 10, 15, 0, 0, DateTimeKind.Utc),
+                            VoterId = 21
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CandidateId = 3,
+                            Timestamp = new DateTime(2026, 3, 13, 10, 18, 0, 0, DateTimeKind.Utc),
+                            VoterId = 22
+                        },
+                        new
+                        {
+                            Id = 23,
+                            CandidateId = 1,
+                            Timestamp = new DateTime(2026, 3, 13, 10, 22, 0, 0, DateTimeKind.Utc),
+                            VoterId = 23
+                        },
+                        new
+                        {
+                            Id = 24,
+                            CandidateId = 2,
+                            Timestamp = new DateTime(2026, 3, 13, 10, 25, 0, 0, DateTimeKind.Utc),
+                            VoterId = 24
+                        },
+                        new
+                        {
+                            Id = 25,
+                            CandidateId = 1,
+                            Timestamp = new DateTime(2026, 3, 13, 10, 30, 0, 0, DateTimeKind.Utc),
+                            VoterId = 25
+                        });
                 });
 
             modelBuilder.Entity("RealTimeVotingSystem.Models.Voter", b =>
@@ -145,24 +322,255 @@ namespace RealTimeVotingSystem.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Email")
-                        .HasColumnType("longtext");
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
 
                     b.Property<string>("FullName")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
 
                     b.Property<string>("PasswordHash")
-                        .HasColumnType("longtext");
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
 
                     b.Property<DateTime>("RegisteredAt")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("StudentId")
-                        .HasColumnType("longtext");
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
 
                     b.HasKey("Id");
 
                     b.ToTable("Voters");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Email = "abebe.k@university.edu",
+                            FullName = "Abebe Kebede",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 10, 8, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1001"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Email = "sara.m@university.edu",
+                            FullName = "Sara Mohammed",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 10, 9, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1002"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Email = "dawit.t@university.edu",
+                            FullName = "Dawit Tesfaye",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 10, 10, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1003"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Email = "meron.a@university.edu",
+                            FullName = "Meron Abebe",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 10, 11, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1004"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Email = "yonas.g@university.edu",
+                            FullName = "Yonas Getachew",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 11, 8, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1005"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Email = "hanna.t@university.edu",
+                            FullName = "Hanna Tadesse",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 11, 10, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1006"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Email = "ephrem.h@university.edu",
+                            FullName = "Ephrem Hailu",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 11, 12, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1007"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Email = "tigist.b@university.edu",
+                            FullName = "Tigist Bekele",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 11, 13, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1008"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Email = "solomon.d@university.edu",
+                            FullName = "Solomon Desta",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 12, 8, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1009"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Email = "rahel.a@university.edu",
+                            FullName = "Rahel Assefa",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 12, 9, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1010"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Email = "biruk.a@university.edu",
+                            FullName = "Biruk Alemu",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 12, 11, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1011"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Email = "marta.w@university.edu",
+                            FullName = "Marta Worku",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 12, 12, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1012"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Email = "kaleb.n@university.edu",
+                            FullName = "Kaleb Negash",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 13, 8, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1013"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Email = "selam.g@university.edu",
+                            FullName = "Selamawit Girma",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 13, 10, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1014"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Email = "daniel.y@university.edu",
+                            FullName = "Daniel Yohannes",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 13, 13, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1015"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Email = "frehiwot.m@university.edu",
+                            FullName = "Frehiwot Mulugeta",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 14, 8, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1016"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Email = "samuel.t@university.edu",
+                            FullName = "Samuel Tsegaye",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 14, 9, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1017"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Email = "bethlehem.f@university.edu",
+                            FullName = "Bethlehem Fikadu",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 14, 11, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1018"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Email = "nathaniel.a@university.edu",
+                            FullName = "Nathaniel Addis",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 14, 14, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1019"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Email = "lydia.h@university.edu",
+                            FullName = "Lydia Hassen",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 15, 8, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1020"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Email = "michael.t@university.edu",
+                            FullName = "Michael Teshome",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1021"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Email = "ruth.d@university.edu",
+                            FullName = "Ruth Demissie",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 15, 12, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1022"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Email = "joseph.k@university.edu",
+                            FullName = "Joseph Kebede",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 15, 13, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1023"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Email = "grace.a@university.edu",
+                            FullName = "Grace Alemu",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 16, 8, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1024"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Email = "david.h@university.edu",
+                            FullName = "David Haile",
+                            PasswordHash = "p++a1YGlNxpTbSWwoZUkvLE8dq+WrgS+ECrBGtaRlzY=",
+                            RegisteredAt = new DateTime(2026, 3, 16, 9, 0, 0, 0, DateTimeKind.Utc),
+                            StudentId = "STU1025"
+                        });
                 });
 
             modelBuilder.Entity("RealTimeVotingSystem.Models.Vote", b =>

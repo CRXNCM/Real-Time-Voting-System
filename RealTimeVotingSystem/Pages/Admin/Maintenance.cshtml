@@ -10,22 +10,115 @@
     <div>
         <h1>Maintenance</h1>
         <p class="subtitle">
-            Use these tools carefully — they affect all current results.
+            Use these tools carefully — they affect live election data.
         </p>
     </div>
 </header>
 
+<section class="card-panel metric-grid">
+    <div class="metric">
+        <div class="metric-label">Candidates</div>
+        <div class="metric-value">@Model.TotalCandidates</div>
+    </div>
+    <div class="metric">
+        <div class="metric-label">Registered voters</div>
+        <div class="metric-value">@Model.TotalVoters</div>
+    </div>
+    <div class="metric">
+        <div class="metric-label">Total votes cast</div>
+        <div class="metric-value">@Model.TotalVotes</div>
+    </div>
+    <div class="metric">
+        <div class="metric-label">Last vote time</div>
+        <div class="metric-value">
+            @if (Model.LastVoteTimestamp.HasValue)
+            {
+                @Model.LastVoteTimestamp.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm")
+            }
+            else
+            {
+                <span class="text-muted">No votes yet</span>
+            }
+        </div>
+    </div>
+</section>
+
 <section class="card-panel admin-actions" style="max-width: 520px;">
-    <h2 class="section-title">Reset votes</h2>
+    <h2 class="section-title">Vote data tools</h2>
     <p class="subtitle mb-3">
-        Reset all vote counts to zero and clear vote records. Candidates remain; only votes are removed.
+        Use these tools to correct or reset vote data. These actions affect all results.
     </p>
-    <form method="post" asp-page-handler="Reset" class="admin-form">
-        <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Reset all votes? This cannot be undone.');">
-            <span class="btn-content">Reset all votes</span>
+
+    <div class="d-flex flex-column gap-2">
+        <form method="post" asp-page-handler="Reset" class="admin-form">
+            <button type="submit" class="btn btn-outline-danger btn-sm"
+                    onclick="return confirm('Reset all votes? This cannot be undone and will clear all recorded votes. Are you absolutely sure?');">
+                <span class="btn-content">Reset all votes</span>
+                <span class="spinner" aria-hidden="true"></span>
+            </button>
+        </form>
+
+        <form method="post" asp-page-handler="RecalculateCounts" class="admin-form">
+            <button type="submit" class="btn btn-outline-warning btn-sm"
+                    onclick="return confirm('Recalculate vote counts from raw votes? This will overwrite current candidate counts.');">
+                <span class="btn-content">Recalculate vote counts</span>
+                <span class="spinner" aria-hidden="true"></span>
+            </button>
+        </form>
+    </div>
+</section>
+
+<section class="card-panel admin-actions" style="margin-top: 1.5rem; max-width: 520px;">
+    <h2 class="section-title">Logs & diagnostics</h2>
+    <p class="subtitle mb-3">
+        The audit log tracks sensitive admin operations. You can clear it during testing or before going live.
+    </p>
+
+    <form method="post" asp-page-handler="ClearAuditLog" class="admin-form">
+        <button type="submit" class="btn btn-outline-secondary btn-sm"
+                onclick="return confirm('Clear the entire admin audit log? This will remove the history of previous actions.');">
+            <span class="btn-content">Clear audit log</span>
             <span class="spinner" aria-hidden="true"></span>
         </button>
     </form>
+</section>
+
+<section class="card-panel" style="margin-top: 1.5rem;">
+    <h2 class="section-title">Recent admin activity</h2>
+    <p class="subtitle mb-3">
+        The last 20 maintenance-related actions across the admin area.
+    </p>
+
+    @if (Model.RecentAuditLogs.Count == 0)
+    {
+        <p class="text-muted mb-0">No audit entries recorded yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm table-striped">
+                <thead>
+                    <tr>
+                        <th style="width: 18%;">Time</th>
+                        <th style="width: 22%;">Admin</th>
+                        <th style="width: 20%;">Action</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var log in Model.RecentAuditLogs)
+                {
+                    <tr>
+                        <td>@log.Timestamp.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@log.AdminUsername</td>
+                        <td>@log.Action</td>
+                        <td>@(string.IsNullOrWhiteSpace(log.Details) ? "-" : log.Details)</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
 </section>
 
 @section Scripts {

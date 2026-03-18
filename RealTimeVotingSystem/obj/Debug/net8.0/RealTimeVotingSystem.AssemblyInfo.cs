@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RealTimeVotingSystem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5301bc8f9c284b3c0a46a472363800c18925b688")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4688f1e5a4c661c2c24a32625f58769a3a6f733a")]
 [assembly: System.Reflection.AssemblyProductAttribute("RealTimeVotingSystem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RealTimeVotingSystem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
